@@ -3,7 +3,8 @@
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:label="أكرم لودو"
         android:usesCleartextTraffic="false"
-        android:hardwareAccelerated="true"\n        android:icon="@drawable/ic_launcher"
+        android:hardwareAccelerated="true"
+        android:icon="@drawable/ic_launcher"
         android:supportsRtl="true">
         <activity
             android:name=".MainActivity"
