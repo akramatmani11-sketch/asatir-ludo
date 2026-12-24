@@ -126,46 +126,39 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
   <h1>أكرم <span>لودو</span></h1>
   <p class="welcome-sub">اللعب أحلى مع العائلة والأصحاب</p>
   <div class="welcome-actions">
-    <button class="start-choice" onclick="enterGame(4)">🎲 أكرام لودو <small>اللعبة الأصلية · 2 أو 4 لاعبين</small></button>
-    <button class="start-choice" onclick="enterAI()">🤖 العب ضد الذكاء الاصطناعي <small>أنت ضد 3 لاعبين آليين</small></button>
-    <button class="start-choice" onclick="showDomino()">🁢 الدومينو الجزائرية <small>4 لاعبين · اثنان ضد اثنين</small></button>
-    <button class="start-choice" onclick="toggleWelcomeMusic()">🎵 الموسيقى <small id="musicLabel">تشغيل / إيقاف موسيقى الدخول</small></button>
-    <button class="start-choice" onclick="showSettings()">⚙️ الإعدادات <small>الصوت · الاسم · الذكاء</small></button>
-    <button class="start-choice" onclick="showStats()">🏆 النتائج والإحصائيات <small>سجل الانتصارات</small></button>
-    <button class="start-choice" onclick="showLocalInfo()">📶 اللعب عبر نقطة الاتصال <small>اللعب المحلي دون إنترنت</small></button>
+    <div class="home-player-picker"><div class="picker-title"><span>اختَر عدد اللاعبين</span><small>جهّز المباراة على ذوقك</small></div>
+      <div class="picker-grid">
+        <button id="pick2" class="pick-card" onclick="choosePlayers(2)" aria-pressed="false"><b>٢</b><span>لاعبان</span></button>
+        <button id="pick3" class="pick-card" onclick="choosePlayers(3)" aria-pressed="false"><b>٣</b><span>ثلاثة</span></button>
+        <button id="pick4" class="pick-card selected" onclick="choosePlayers(4)" aria-pressed="true"><b>٤</b><span>أربعة</span></button>
+      </div>
+    </div>
+    <button class="start-choice main-start" onclick="enterGame(selectedPlayers)">🎲 ابدأ المباراة <small>العبوا معًا على نفس الهاتف</small></button>
+    <button class="start-choice ai-start" onclick="enterAI()">🤖 تحدّي الذكاء الاصطناعي <small>العب ضد خصوم آليين</small></button>
+    <div class="home-utility-grid">
+      <button class="utility-choice" onclick="showDomino()">🁢 الدومينو</button>
+      <button class="utility-choice" onclick="showSettings()">⚙️ الإعدادات</button>
+      <button class="utility-choice" onclick="showStats()">🏆 النتائج</button>
+      <button class="utility-choice" onclick="toggleWelcomeMusic()">♫ <span id="musicLabel">الموسيقى</span></button>
+      <button class="utility-choice" onclick="showLocalInfo()">📶 اللعب المحلي</button>
+    </div>
   </div>
   <div class="welcome-foot">🎲 ارْمِ النرد · حرّك القطع · اربح الجولة</div>
 </section>
 
-<main id="gameScreen" hidden>
-<h1 id="title"></h1>
-<div id="menu"></div>
-<div class="scoreboard" id="scoreboard"></div>
-<div class="names-panel" id="namesPanel">
-  <div class="names-grid">
-    <label><span id="nl0"></span><input id="ni0" maxlength="12" type="text"></label>
-    <label><span id="nl1"></span><input id="ni1" maxlength="12" type="text"></label>
-    <label><span id="nl2"></span><input id="ni2" maxlength="12" type="text"></label>
-    <label><span id="nl3"></span><input id="ni3" maxlength="12" type="text"></label>
-  </div>
-  <div style="text-align:center">
-    <button class="mini-btn" id="saveNames"></button>
-  </div>
+<main id="gameScreen" hidden aria-label="ساحة مباراة أكرم لودو">
+<div class="row player-row top-row">
+<div class="slot" id="s0"><div class="slot-info"><span class="slot-name" id="sn0"></span><span class="slot-hint" id="sh0"></span><span class="slot-wins" id="sw0"></span></div><div class="die" id="d0" role="button" tabindex="0" aria-label="النرد الأحمر"></div></div>
+<div class="slot" id="s1"><div class="slot-info"><span class="slot-name" id="sn1"></span><span class="slot-hint" id="sh1"></span><span class="slot-wins" id="sw1"></span></div><div class="die" id="d1" role="button" tabindex="0" aria-label="النرد الأخضر"></div></div>
 </div>
-<div id="status" aria-live="polite"></div>
-<div id="hint" aria-live="polite"></div>
-<div class="row">
-  <div class="slot" id="s0"><div class="slot-info"><span class="slot-name" id="sn0"></span><span class="slot-wins" id="sw0"></span></div><div class="die" id="d0" role="button" tabindex="0" aria-label="النرد الأحمر"></div></div>
-  <div class="slot" id="s1"><div class="slot-info"><span class="slot-name" id="sn1"></span><span class="slot-wins" id="sw1"></span></div><div class="die" id="d1" role="button" tabindex="0" aria-label="النرد الأخضر"></div></div>
+<div class="board-wrap"><canvas id="board" width="750" height="750" aria-label="لوحة اللودو: اضغط على القطعة المضيئة لتحريكها"></canvas></div>
+<div class="row player-row bottom-row">
+<div class="slot" id="s3"><div class="slot-info"><span class="slot-name" id="sn3"></span><span class="slot-hint" id="sh3"></span><span class="slot-wins" id="sw3"></span></div><div class="die" id="d3" role="button" tabindex="0" aria-label="النرد الأزرق"></div></div>
+<div class="slot" id="s2"><div class="slot-info"><span class="slot-name" id="sn2"></span><span class="slot-hint" id="sh2"></span><span class="slot-wins" id="sw2"></span></div><div class="die" id="d2" role="button" tabindex="0" aria-label="النرد الأصفر"></div></div>
 </div>
-<canvas id="board" width="750" height="750" aria-label="لوحة لعبة اللودو: اضغط على القطعة المضيئة لتحريكها"></canvas>
-<div class="row">
-  <div class="slot" id="s3"><div class="slot-info"><span class="slot-name" id="sn3"></span><span class="slot-wins" id="sw3"></span></div><div class="die" id="d3" role="button" tabindex="0" aria-label="النرد الأزرق"></div></div>
-  <div class="slot" id="s2"><div class="slot-info"><span class="slot-name" id="sn2"></span><span class="slot-wins" id="sw2"></span></div><div class="die" id="d2" role="button" tabindex="0" aria-label="النرد الأصفر"></div></div>
-</div>
-<p><button id="roll"></button></p>
-<div id="langs"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div>
-</main>
+<div class="legacy-ui" aria-hidden="true"><h1 id="title"></h1><div id="menu"></div><div class="scoreboard" id="scoreboard"></div>
+<div class="names-panel" id="namesPanel"><div class="names-grid"><label><span id="nl0"></span><input id="ni0" maxlength="12" type="text"></label><label><span id="nl1"></span><input id="ni1" maxlength="12" type="text"></label><label><span id="nl2"></span><input id="ni2" maxlength="12" type="text"></label><label><span id="nl3"></span><input id="ni3" maxlength="12" type="text"></label></div><div style="text-align:center"><button class="mini-btn" id="saveNames"></button></div></div>
+<div id="status" aria-live="polite"></div><div id="hint" aria-live="polite"></div><button id="roll"></button><div id="langs"><button data-l="ar">العربية</button><button data-l="fr">Français</button><button data-l="en">English</button></div></div></main>
 <script>
 const W={
 ar:['أكرم لودو','لاعبين','الدور:','ارمِ النرد','اختر قطعة','الفائز:','أنا','الأخضر','سيتو','الأزرق','ما كاش حركة','ستة! عندك رمية أخرى','ما كاش حركة، الدور للاعب التالي','فوز','تصفير','الأسماء','حفظ','جولة جديدة','الأحمر','الأخضر','الأصفر','الأزرق','صوت','صامت'],
@@ -183,7 +176,9 @@ function saveScores(){try{localStorage.setItem(SCORES_KEY,JSON.stringify(scores)
 function saveNames(){try{localStorage.setItem(NAMES_KEY,JSON.stringify(customNames))}catch(e){}}
 function pname(q){return(customNames&&customNames[q]&&customNames[q].trim())?customNames[q].trim():W[lang][6+q]}
 let lang='ar',seats,T,turn,dice,winner,messageKey=0,busy=false,game=0;
-let aiMode=false,aiTimer=null,welcomeMusicOn=false,welcomeMusicTimer=null,welcomeMusicCtx=null;
+let aiMode=false,aiTimer=null,welcomeMusicOn=false,welcomeMusicTimer=null,welcomeMusicCtx=null,selectedPlayers=4,soundLevel=65;
+try{soundLevel=Math.max(0,Math.min(100,Number(localStorage.getItem('akram_sound_level')??65)||0))}catch(e){}
+function choosePlayers(n){selectedPlayers=[2,3,4].includes(Number(n))?Number(n):4;for(const k of [2,3,4]){const x=$('pick'+k);if(x){x.classList.toggle('selected',k===selectedPlayers);x.setAttribute('aria-pressed',k===selectedPlayers?'true':'false')}}}
 function toggleWelcomeMusic(){welcomeMusicOn=!welcomeMusicOn;$('musicLabel').textContent=welcomeMusicOn?'الموسيقى تعمل · اضغط لإيقافها':'تشغيل / إيقاف موسيقى الدخول';if(welcomeMusicOn)startWelcomeMusic();else stopWelcomeMusic()}
 function startWelcomeMusic(){try{welcomeMusicCtx=welcomeMusicCtx||new(window.AudioContext||window.webkitAudioContext)();if(welcomeMusicCtx.state==='suspended')welcomeMusicCtx.resume();const notes=[392,494,587,494,440,523,659,587];let idx=0;const play=()=>{if(!welcomeMusicOn||!welcomeMusicCtx)return;const t=welcomeMusicCtx.currentTime,o=welcomeMusicCtx.createOscillator(),v=welcomeMusicCtx.createGain();o.type='sine';o.frequency.value=notes[idx++%notes.length];v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(.035,t+.12);v.gain.exponentialRampToValueAtTime(.0001,t+.62);o.connect(v);v.connect(welcomeMusicCtx.destination);o.start(t);o.stop(t+.65);welcomeMusicTimer=setTimeout(play,720)};play()}catch(e){}}
 function stopWelcomeMusic(){if(welcomeMusicTimer)clearTimeout(welcomeMusicTimer);welcomeMusicTimer=null}
@@ -192,11 +187,12 @@ const MUTE_KEY='asatir_ludo_muted_v1';
 let ac,muted=false;
 try{muted=localStorage.getItem(MUTE_KEY)==='1'}catch(e){}
 function ensureAudio(){
-  if(muted)return null;
+  if(muted||soundLevel<=0)return null;
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}catch(e){return null}
 }
 function tone(freq,endFreq,dur,type='sine',vol=.18,delay=0,ctx=ensureAudio()){
   if(!ctx)return;
+  vol*=Math.max(0,Math.min(100,soundLevel))/100;
   const t=ctx.currentTime+delay,o=ctx.createOscillator(),v=ctx.createGain();
   o.type=type;o.frequency.setValueAtTime(freq,t);
   if(endFreq!=null&&endFreq!==freq)o.frequency.exponentialRampToValueAtTime(Math.max(40,endFreq),t+dur);
@@ -266,7 +262,7 @@ function rattle(){
     for(let n=0;n<len;n++)a[n]=(Math.random()*2-1)*Math.exp(-n/(len*.11));
     const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),v=ctx.createGain();
     s.buffer=b;f.type='bandpass';f.frequency.value=1200+Math.random()*1800;f.Q.value=3;
-    v.gain.value=.55-k*.045;
+    v.gain.value=(.55-k*.045)*Math.max(0,Math.min(100,soundLevel))/100;
     s.connect(f);f.connect(v);v.connect(ctx.destination);s.start(ctx.currentTime+d+Math.random()*.015);
     tone(260+Math.random()*180,140,.03,'triangle',.06-k*.004,d,ctx);
   });
@@ -275,16 +271,17 @@ function rattle(){
 }
 function face(p,n){$('d'+p).innerHTML=[0,1,2,3,4,5,6,7,8].map(k=>'<i class="'+(PIPS[n].includes(k)?'on':'')+'"></i>').join('')}
 function enterGame(n){aiMode=false;stopWelcomeMusic();$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}
-function enterAI(){enterGame(4);aiMode=true;turn=0;draw();scheduleAI()}
+function enterAI(){enterGame(selectedPlayers);aiMode=true;turn=0;draw();scheduleAI()}
 function showDomino(){stopWelcomeMusic();$('welcome').style.display='none';$('gameScreen').hidden=true;dominoStart()}
 function chooseAIMove(){const opts=legal();if(opts.length<2)return opts[0];const p=seats[turn],lvl=localStorage.getItem('akram_ai_level')||'normal';const rank=opts.map(i=>{let t=T[p][i],to=t<0?0:t+dice,v=t<0?12:to*1.2;if(to===56)v+=100;if(to<=50&&!SAFE.includes(cell(p,to)))for(const o of seats)if(o!==p&&T[o].some(z=>z>=0&&z<=50&&cell(o,z)===cell(p,to)))v+=lvl==='hard'?55:30;if(to<=50&&SAFE.includes(cell(p,to)))v+=8;return{i,v}}).sort((a,b)=>b.v-a.v);return lvl==='easy'?opts[Math.floor(Math.random()*opts.length)]:rank[0].i}
 function scheduleAI(){if(!aiMode||winner!=null||busy||seats[turn]===0)return;aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;if(dice==null){roll();aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;const opts=legal();if(opts.length)move(chooseAIMove());else{next();draw();scheduleAI()}},1100)}else{const opts=legal();if(opts.length)move(chooseAIMove());else{next();draw();scheduleAI()}}},650)}
-function start(n){if(aiTimer)clearTimeout(aiTimer);seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw();if(aiMode)scheduleAI()}
+function start(n){if(aiTimer)clearTimeout(aiTimer);$('gameScreen').dataset.playerCount=String(n);$('namesPanel').classList.remove('open');seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw();if(aiMode)scheduleAI()}
 const cell=(p,t)=>(p*13+t)%52;
 function legal(){if(dice==null||winner!=null)return[];return[0,1,2,3].filter(i=>{const t=T[seats[turn]][i];return t<0?dice==6:t+dice<=56})}
 function next(){dice=null;messageKey=0;turn=(turn+1)%seats.length}
 function roll(){
-  if(busy||dice!=null||winner!=null)return;
+  if(winner!=null){start(seats.length);return}
+  if(busy||dice!=null)return;
   ensureAudio();
   let v;
   try{
@@ -406,41 +403,31 @@ function renderScoreboard(){
 }
 function draw(){
   const s=W[lang],p=winner??seats[turn],moves=busy?[]:legal();
-  document.documentElement.lang=lang;document.documentElement.dir=lang=='ar'?'rtl':'ltr';
-  $('title').textContent=s[0];
-  $('saveNames').textContent=s[16];
-  if($('menu').dataset.l!=lang)$('menu').replaceChildren(...[2,3,4].map(n=>{const b=document.createElement('button');b.textContent=n+' '+s[1];b.onclick=()=>start(n);return b}));
-  $('menu').dataset.l=lang;
-  renderScoreboard();
-  g.setTransform(50,0,0,50,0,0);g.lineWidth=.04;g.strokeStyle='#0e1440';
-  box(0,0,15,'#fff8e7');
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $('title').textContent=s[0];$('saveNames').textContent=s[16];
+  if($('menu').dataset.l!==lang)$('menu').replaceChildren(...[2,3,4].map(n=>{const b=document.createElement('button');b.textContent=n+' '+s[1];b.onclick=()=>start(n);return b}));
+  $('menu').dataset.l=lang;renderScoreboard();
+  g.setTransform(50,0,0,50,0,0);g.lineWidth=.04;g.strokeStyle='#0e1440';box(0,0,15,'#fff8e7');
   BASE.forEach(([x,y],q)=>{box(x,y,6,C[q]);box(x+.9,y+.9,4.2,'#fff');for(let k=0;k<4;k++){const a=x+2+k%2*2,b=y+2+(k>>1)*2;dot(a,b,.65,C[q]);dot(a,b,.4,'#fff')}for(let k=0;k<5;k++)box(...HOME[q](k),1,C[q])});
   TRACK.forEach(([x,y],i)=>{box(x,y,1,i%13?'#fff':C[i/13]);if(SAFE.includes(i))star(x+.5,y+.53,.42,i%13?'#ffd916':'#fff')});
   [[50,'→',0],[11,'↓',1],[24,'←',2],[37,'↑',3]].forEach(([i,a,q])=>{g.fillStyle=C[q];g.font='bold .9px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(a,TRACK[i][0]+.5,TRACK[i][1]+.5)});
   [[6,9,6,6],[6,6,9,6],[9,6,9,9],[9,9,6,9]].forEach(([a,b,c,d],q)=>{g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.lineTo(7.5,7.5);g.closePath();g.fillStyle=C[q];g.fill();g.stroke()});
   star(7.5,7.5,.6,'#fff');
-  for(const q of seats)for(let i=0;i<4;i++){const[x,y]=anim&&anim.p==q&&anim.i==i?[anim.x,anim.y]:spot(q,i);if(q==seats[turn]&&moves.includes(i))dot(x,y,.62,'#8b3dffaa');pawn(x,y,C[q])}
-  $('status').textContent=s[winner!=null?5:2]+' '+pname(p)+(messageKey?' — '+s[messageKey]:'');
-  $('hint').textContent=winner!=null?'':(dice==null?s[3]:(s[4]+' · '+dice));
+  for(const q of seats)for(let i=0;i<4;i++){const[x,y]=anim&&anim.p===q&&anim.i===i?[anim.x,anim.y]:spot(q,i);if(q===seats[turn]&&moves.includes(i))dot(x,y,.62,'#8b3dffaa');pawn(x,y,C[q])}
+  $('status').textContent=winner!=null?'الفائز: '+pname(p):'الدور: '+pname(p);
+  $('hint').textContent=winner!=null?'اضغط نرد الفائز لجولة جديدة':(dice==null?'اضغط نردك لبدء الدور':'اختر القطعة المضيئة · '+dice);
   for(let q=0;q<4;q++){
-    const el=$('s'+q);
-    el.style.visibility=seats.includes(q)?'visible':'hidden';
-    el.style.setProperty('--player-color',C[q]);$('d'+q).style.setProperty('--die-color',q==0?'#e8232a':q==1?'#05a64b':q==2?'#b38b00':'#1683d0');
-    el.classList.toggle('on',q==p);
-    $('sn'+q).textContent=pname(q);
-    $('sw'+q).textContent='🏆 '+scores[q];
+    const el=$('s'+q),active=seats.includes(q),isTurn=active&&q===seats[turn]&&winner==null;
+    el.style.display=active?'flex':'none';el.style.setProperty('--player-color',C[q]);
+    $('d'+q).style.setProperty('--die-color',q===0?'#e8232a':q===1?'#05a64b':q===2?'#b38b00':'#1683d0');
+    el.classList.toggle('on',q===p);el.classList.toggle('waiting',active&&!isTurn&&winner==null);
+    $('sn'+q).textContent=pname(q);$('sw'+q).textContent='🏆 '+scores[q];
+    $('sh'+q).textContent=winner!=null?(q===winner?'فائز الجولة':'انتهت الجولة'):isTurn?(busy?'النرد يتحرك…':dice==null?'دورك · ارمِ النرد':'اختر القطعة المضيئة'):'بانتظار الدور';
+    $('d'+q).setAttribute('aria-label',pname(q)+' — '+(winner!=null&&q===winner?'جولة جديدة':isTurn?'ارمِ النرد':'انتظار الدور'));
+    $('d'+q).setAttribute('aria-disabled',isTurn||(winner!=null&&q===winner)?'false':'true');
   }
-  if(winner!=null){
-    $('roll').textContent=s[17];
-    $('roll').style.background=C[p];
-    $('roll').disabled=false;
-    $('roll').onclick=()=>start(seats.length);
-  }else{
-    $('roll').textContent=s[dice==null?3:4];
-    $('roll').style.background=C[p];
-    $('roll').disabled=busy||dice!=null;
-    $('roll').onclick=roll;
-  }
+  if(winner!=null){$('roll').textContent=s[17];$('roll').style.background=C[p];$('roll').disabled=false;$('roll').onclick=()=>start(seats.length)}
+  else{$('roll').textContent=s[dice==null?3:4];$('roll').style.background=C[p];$('roll').disabled=busy||dice!=null;$('roll').onclick=roll}
 }
 $('saveNames').onclick=()=>{
   customNames=[0,1,2,3].map(q=>$('ni'+q).value.trim());
@@ -467,8 +454,9 @@ start(2);
 .ak-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:#031328ee;padding:14px}.ak-card{width:min(94vw,440px);max-height:90vh;overflow:auto;background:linear-gradient(145deg,#163e67,#071a31);border:2px solid #d6ad55;border-radius:22px;padding:20px;color:#fff;box-shadow:0 20px 60px #0009}.ak-card h2{color:#e9c875}.ak-card label{display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0}.ak-card input,.ak-card select{max-width:170px;padding:8px;border-radius:9px}.dom-board{background:radial-gradient(#28664c,#083a2a);border:5px solid #cba34f;border-radius:20px;padding:12px;margin:12px auto;max-width:680px;min-height:105px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center;align-content:center;box-shadow:inset 0 0 22px #0007}.dom-tile{display:flex!important;background:linear-gradient(135deg,#fff9e8,#d8cdb6)!important;border:2px solid #8b744a!important;border-radius:7px!important;color:#111!important;min-width:58px;height:32px;align-items:center;justify-content:space-around;font-weight:900;box-shadow:0 3px 4px #0005}.dom-tile span{display:grid;place-items:center;width:50%;height:100%;font-size:13px}.dom-tile span+span{border-left:1px solid #655b4d}.dom-hand{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;padding:12px}.dom-hand button{height:42px;min-width:65px;padding:0}.dom-hand button:disabled{opacity:.35}.dom-status{font-size:16px;font-weight:900;color:#ffe29a}
 </style>
 <script>
-function showSettings(){const p=document.createElement('div');p.className='ak-modal';p.innerHTML='<div class="ak-card"><h2>⚙️ إعدادات أكرام</h2><label>اسمك <input id="akNick" maxlength="12"></label><label>مستوى الذكاء <select id="akLevel"><option value="easy">سهل</option><option value="normal">متوسط</option><option value="hard">صعب</option></select></label><label>مستوى الصوت <input id="akVolume" type="range" min="0" max="100"></label><button onclick="saveAkSettings()">حفظ</button><button onclick="this.closest('.ak-modal').remove()">إغلاق</button><button onclick="backHome()">الرئيسية</button></div>';document.body.append(p);$('akNick').value=customNames?.[0]||'أنا';$('akLevel').value=localStorage.getItem('akram_ai_level')||'normal';$('akVolume').value=localStorage.getItem('akram_sound_level')||65}
-function saveAkSettings(){customNames=customNames||['أنا','الأخضر','الأصفر','الأزرق'];customNames[0]=$('akNick').value.trim()||'أنا';saveNames();localStorage.setItem('akram_ai_level',$('akLevel').value);localStorage.setItem('akram_sound_level',$('akVolume').value);$('ak-modal')?.remove();document.querySelector('.ak-modal').remove();draw()}
+function backHome(){if(aiTimer)clearTimeout(aiTimer);aiMode=false;document.querySelectorAll('.ak-modal').forEach(x=>x.remove());const d=$('dominoScreen');if(d)d.remove();$('gameScreen').hidden=true;$('welcome').style.display='flex';choosePlayers(selectedPlayers)}
+function showSettings(){const p=document.createElement('div');p.className='ak-modal';p.innerHTML='<div class="ak-card"><h2>⚙️ إعدادات أكرام</h2><label>اسمك <input id="akNick" maxlength="12"></label><label>مستوى الذكاء <select id="akLevel"><option value="easy">سهل</option><option value="normal">متوسط</option><option value="hard">صعب</option></select></label><label>مستوى الصوت <input id="akVolume" type="range" min="0" max="100"></label><button onclick="saveAkSettings()">حفظ</button><button onclick="this.parentElement.parentElement.remove()">إغلاق</button><button onclick="backHome()">الرئيسية</button></div>';document.body.append(p);$('akNick').value=customNames?.[0]||'أنا';$('akLevel').value=localStorage.getItem('akram_ai_level')||'normal';$('akVolume').value=localStorage.getItem('akram_sound_level')||65}
+function saveAkSettings(){customNames=customNames||['أنا','الأخضر','الأصفر','الأزرق'];customNames[0]=$('akNick').value.trim()||'أنا';saveNames();localStorage.setItem('akram_ai_level',$('akLevel').value);soundLevel=Math.max(0,Math.min(100,Number($('akVolume').value)||0));localStorage.setItem('akram_sound_level',String(soundLevel));$('ak-modal')?.remove();document.querySelector('.ak-modal').remove();draw()}
 function showStats(){const p=document.createElement('div');p.className='ak-modal';p.innerHTML='<div class="ak-card"><h2>🏆 نتائج وإحصائيات</h2><p>الانتصارات المسجلة: '+scores.reduce((a,b)=>a+b,0)+'</p><p>الأحمر '+scores[0]+' · الأخضر '+scores[1]+' · الأصفر '+scores[2]+' · الأزرق '+scores[3]+'</p><button onclick="this.closest(\'.ak-modal\').remove()">رجوع</button></div>';document.body.append(p)}
 function showLocalInfo(){const p=document.createElement('div');p.className='ak-modal';p.innerHTML='<div class="ak-card"><h2>📶 اللعب عبر Hotspot</h2><p>اتصال الأربعة هواتف دون إنترنت يتطلب قناة مزامنة محلية داخل نسخة Android. هذه الواجهة تعرض طريقة اللعب، لكن اللعب المتزامن بين الأجهزة لم يُفعّل بعد في هذا الإصدار.</p><button onclick="this.closest(\'.ak-modal\').remove()">رجوع</button></div>';document.body.append(p)}
 let domino=null;
@@ -478,5 +466,41 @@ function dominoPlace(i,side){if(!domino||domino.done||domino.turn!==0)return;let
 function dominoAI(){if(!domino||domino.done||domino.turn===0)return;let p=domino.turn,o=dominoOptions(p);if(!o.length){domino.passes++;domino.turn=(p+1)%4;if(domino.passes>=4)return dominoEnd(null);renderDomino();setTimeout(dominoAI,500);return}let x=o[Math.floor(Math.random()*o.length)],t=x.t;if(!domino.chain.length)domino.chain.push(t);else{let l=domino.chain[0][0],r=domino.chain.at(-1)[1];if(t[0]===r)domino.chain.push(t);else if(t[1]===r)domino.chain.push([...t].reverse());else if(t[1]===l)domino.chain.unshift(t);else domino.chain.unshift([...t].reverse())}domino.hands[p].splice(x.i,1);domino.passes=0;if(!domino.hands[p].length)return dominoEnd(p);domino.turn=(p+1)%4;renderDomino();setTimeout(dominoAI,650)}
 function dominoEnd(w){domino.done=true;let team=w===0||w===2?0:w===1||w===3?1:null;if(team===null){let sums=domino.hands.map(h=>h.reduce((a,t)=>a+t[0]+t[1],0));team=sums[0]+sums[2]<=sums[1]+sums[3]?0:1}domino.score[team]++;renderDomino()}
 function renderDomino(){let el=$('dominoScreen');if(!el){el=document.createElement('section');el.id='dominoScreen';el.style.cssText='position:fixed;inset:0;z-index:70;background:linear-gradient(145deg,#06172c,#0b3c2c);color:#fff;overflow:auto;padding:12px;box-sizing:border-box;text-align:center;font-family:Cairo,sans-serif';document.body.append(el)}let o=dominoOptions(0),team0=domino.score[0],team1=domino.score[1];el.innerHTML='<h1 style="color:#e9c875">🁢 الدومينو الجزائرية</h1><p>أنت وشريكك 🆚 الخصمان · كل لاعب 7 أحجار</p><div class="dom-status">دور '+['أنت','الخصم','شريكك','الخصم'][domino.turn]+' · فريقك '+team0+' : '+team1+' المنافس</div><div class="dom-board">'+domino.chain.map(t=>'<div class="dom-tile"><span>'+t[0]+'</span><span>'+t[1]+'</span></div>').join('')+'</div><p>أحجارك '+domino.hands[0].length+' · شريكك '+domino.hands[2].length+' · الخصمان '+(domino.hands[1].length+domino.hands[3].length)+'</p><div class="dom-hand">'+domino.hands[0].map((t,i)=>'<button class="dom-tile" '+(o.some(x=>x.i===i)?'':'disabled')+' onclick="dominoPlace('+i+',\'right\')"><span>'+t[0]+'</span><span>'+t[1]+'</span></button>').join('')+'</div><p>العب حجرًا يطابق أحد طرفي السلسلة. الدور ينتقل تلقائيًا عند عدم وجود حركة.</p><button onclick="dominoStart()">جولة جديدة</button><button onclick="backHome()">الرئيسية</button>'+(domino.done?'<h2>انتهت الجولة!</h2>':'')}
-</script></body>
+</script>
+<style>
+:root{color-scheme:dark}html,body{width:100%;min-height:100%;margin:0;overscroll-behavior:none}body{font-family:Cairo,system-ui,sans-serif;background:#07172d;color:#fff}
+#welcome{background:radial-gradient(ellipse at 15% 10%,#137fbb66 0,transparent 38%),radial-gradient(ellipse at 90% 85%,#c18b3638 0,transparent 38%),linear-gradient(145deg,#06172c,#0c2f52 48%,#111b37);overflow:auto;padding:24px 16px;min-height:100svh;box-sizing:border-box;justify-content:center}
+#welcome:before{border-color:#54c7e655;border-radius:50%;width:310px;height:310px;top:-140px;right:-120px;animation:homeOrb 18s ease-in-out infinite alternate}#welcome:after{border-color:#ecc66b55;border-radius:50%;width:260px;height:260px;bottom:-130px;left:-110px;animation:homeOrb 15s ease-in-out infinite alternate-reverse}@keyframes homeOrb{to{transform:translate(26px,20px) rotate(22deg) scale(1.12)}}
+#welcome>.brand-mark{width:100px;height:100px;margin-bottom:10px}#welcome h1{font-size:clamp(42px,12vw,60px);color:#fff;text-shadow:0 5px 24px #0009}#welcome h1 span{color:#f2ca70}.welcome-kicker{color:#75d5e7;letter-spacing:2px}.welcome-sub{color:#d5e5f6;margin-bottom:18px}.welcome-actions{width:min(100%,390px);gap:10px}
+.home-player-picker{padding:13px;border:1px solid #d9bd796c;border-radius:18px;background:linear-gradient(145deg,#ffffff16,#ffffff08);box-shadow:0 12px 28px #0004;backdrop-filter:blur(10px)}
+.picker-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px}.picker-title span{font-size:14px;font-weight:900;color:#fff}.picker-title small{font-size:10px;color:#a9c3dc}
+.picker-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pick-card{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 3px;border:1px solid #ffffff36;border-radius:13px;background:#071c34;color:#fff;font-family:inherit;cursor:pointer}
+.pick-card b{font-size:27px;line-height:1.2;color:#dcecff}.pick-card span{font-size:11px;font-weight:900}.pick-card.selected{border-color:#f4d07e;background:linear-gradient(145deg,#f6d98735,#d49d3a18);box-shadow:0 0 0 1px #f4d07e55,0 0 18px #f0c66b22}.pick-card.selected b{color:#f6d57f}
+.start-choice{border-radius:16px}.main-start{background:linear-gradient(115deg,#f7d984,#d69b36,#f1ca70);border:1px solid #ffedb6;color:#142844;box-shadow:0 5px 0 #896229,0 12px 22px #0005;font-size:19px}.main-start small{color:#3a4c62}
+.ai-start{background:linear-gradient(120deg,#155c83,#143b66);border:1px solid #61c7e277;color:#fff;box-shadow:0 7px 20px #0003}
+.home-utility-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.utility-choice{min-height:43px;border:1px solid #d6e7f22e;border-radius:12px;background:#ffffff0b;color:#dce9f5;font:700 11px Cairo,sans-serif}.utility-choice:active{background:#ffffff20;transform:scale(.97)}
+.welcome-foot{color:#91aac7}
+#gameScreen[hidden]{display:none!important}
+#gameScreen{position:fixed;z-index:10;inset:0;width:100%;height:100dvh;max-width:620px;margin:0 auto;padding:max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom));box-sizing:border-box;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:clamp(7px,1.5vh,13px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#1f5180 0,transparent 58%),radial-gradient(ellipse at 5% 0%,#188b9d38 0,transparent 37%),linear-gradient(145deg,#06172c,#0b2b4c 54%,#071a32)}
+#gameScreen:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#ffffff 0.65px,transparent .8px);background-size:19px 19px}
+.player-row{direction:ltr;display:flex;justify-content:space-between;align-items:center;gap:9px;margin:0;min-width:0}
+.slot{--player-color:#e8232a;position:relative;width:48%;max-width:49%;height:clamp(58px,9vh,76px);min-height:56px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:7px;padding:6px 9px;border-radius:17px;border:1.5px solid color-mix(in srgb,var(--player-color),white 40%);background:linear-gradient(135deg,color-mix(in srgb,var(--player-color),#10203a 12%),color-mix(in srgb,var(--player-color),#07162b 67%));box-shadow:inset 0 1px 0 #ffffff55,0 7px 18px #0005;opacity:.62;transition:opacity .22s,filter .22s,transform .22s,box-shadow .22s;overflow:hidden}
+.slot:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,#ffffff20,transparent 38%,#00000015)}
+.slot-info{position:relative;z-index:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-width:0;overflow:hidden;gap:0}
+.slot-name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(12px,3.3vw,15px);font-weight:900;color:#fff;text-shadow:0 2px 5px #0008}.slot-hint{font-size:9px;color:#fff5d5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;font-weight:800}
+.slot-wins{font-size:9px;opacity:.9;color:#fff;background:#0004;padding:0 6px;border-radius:999px;margin-top:2px}
+.slot.on{opacity:1;filter:saturate(1.12);transform:translateY(-1px);box-shadow:0 0 0 1.5px #fff9,0 0 22px color-mix(in srgb,var(--player-color),transparent 30%),inset 0 1px 0 #ffffff80}.slot.on .slot-hint{color:#fff3b6}.slot.waiting{filter:saturate(.72);opacity:.53}
+.die{position:relative;z-index:1;width:clamp(48px,14vw,62px);height:clamp(48px,14vw,62px);flex-shrink:0;box-sizing:border-box;padding:7px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;border-radius:17px;background:linear-gradient(145deg,#fffefa,#e5e8ef 78%,#c5cada);border:1px solid #fff;box-shadow:0 4px 0 #8d99ad,0 8px 14px #0006;cursor:pointer;transition:transform .18s,box-shadow .18s;touch-action:manipulation}
+.die i{width:clamp(7px,2.1vw,10px);height:clamp(7px,2.1vw,10px);border-radius:50%}.die i.on{background:var(--die-color,#142e4d);box-shadow:0 0 5px color-mix(in srgb,var(--die-color),transparent 35%)}
+.slot.on .die{box-shadow:0 4px 0 #8d99ad,0 0 0 3px #ffe49c,0 0 20px color-mix(in srgb,var(--player-color),transparent 28%)}.die:active{transform:scale(.94)}.die[aria-disabled="true"]{cursor:default}.die.spin{animation:spin .7s ease-in-out}
+@keyframes spin{30%{transform:translateY(-12px) rotate(145deg) scale(1.12)}65%{transform:translateY(0) rotate(305deg)}100%{transform:rotate(360deg)}}
+.board-wrap{min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:visible}
+#board{box-sizing:border-box;width:min(100%,calc(100dvh - 170px));height:auto;max-height:100%;aspect-ratio:1;display:block;touch-action:manipulation;border:5px solid #e5c779;border-radius:17px;box-shadow:0 14px 36px #0009,0 0 0 1px #fff8}
+#gameScreen[data-player-count="2"] .top-row{justify-content:center}#gameScreen[data-player-count="2"] .top-row .slot,#gameScreen[data-player-count="2"] .bottom-row .slot{width:min(55%,270px);max-width:270px}
+#gameScreen[data-player-count="3"] .bottom-row{justify-content:center}#gameScreen[data-player-count="3"] .bottom-row .slot{width:min(55%,270px);max-width:270px}
+.legacy-ui{display:none!important}.ak-modal{z-index:90!important}
+@media(min-width:700px){#gameScreen{padding:14px;gap:13px}.slot{height:72px;max-width:260px}#board{width:min(100%,calc(100dvh - 205px))}}
+@media(max-height:650px){#gameScreen{gap:5px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}.slot{height:52px;min-height:50px;padding:4px 7px}#board{width:min(100%,calc(100dvh - 125px));border-width:3px;border-radius:12px}.die{width:46px;height:46px;border-radius:14px}}
+@media(max-width:360px){.home-brand{grid-template-columns:74px 1fr auto;gap:9px}.brand-mark{width:76px;height:76px}.home-edition{font-size:8px;padding:4px 6px}.slot{padding-inline:6px;gap:5px}.slot-hint{font-size:8px}}
+</style></body>
 </html>
