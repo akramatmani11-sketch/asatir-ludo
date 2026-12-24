@@ -66,12 +66,30 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
 .start-choice small{font-size:12px;font-weight:700;opacity:.8}
 .welcome-foot{font-size:13px;color:#c6d9f4;margin-top:30px}
 #gameScreen[hidden]{display:none!important}
-\n</style>
+
+
+/* Akram Ludo: refined, calm, animated welcome */
+#welcome{background:radial-gradient(ellipse at 50% 18%,#263d59 0,#14263d 48%,#091321 100%);}
+#welcome:before,#welcome:after{border-color:#d6ad5520;border-radius:50%;width:260px;height:260px;}
+.welcome-glow{background:#d6ad5515;}
+.brand-mark{animation:brandFloat 3.8s ease-in-out infinite;}
+@keyframes brandFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.welcome-kicker{color:#d6ad55;letter-spacing:1px;}
+#welcome h1{font-size:clamp(42px,13vw,62px);letter-spacing:-1px;}
+#welcome h1 span{color:#d6ad55;}
+.welcome-sub{color:#c2ccda;}
+.welcome-actions{gap:14px;}
+.start-choice{background:linear-gradient(145deg,#e2c477,#c49a43);border:1px solid #f3dfa5;color:#14243a;box-shadow:0 5px 0 #80642e,0 14px 28px #0004;border-radius:20px;transition:transform .2s,filter .2s;}
+.start-choice:active{transform:scale(.98) translateY(2px);filter:brightness(.96);}
+.start-choice small{color:#293b50;}
+.welcome-foot{color:#8f9fb5;}
+
+</style>
 </head>
 <body>
 <section id="welcome" aria-label="واجهة البداية">
   <div class="brand-mark" aria-hidden="true">
-    <svg viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="28" fill="#10284e" stroke="#ffd84a" stroke-width="5"/><rect x="23" y="23" width="34" height="34" rx="9" fill="#ef4444"/><rect x="63" y="23" width="34" height="34" rx="9" fill="#22c55e"/><rect x="23" y="63" width="34" height="34" rx="9" fill="#38bdf8"/><rect x="63" y="63" width="34" height="34" rx="9" fill="#facc15"/><circle cx="60" cy="60" r="22" fill="#fff" stroke="#10284e" stroke-width="4"/><circle cx="52" cy="52" r="4" fill="#10284e"/><circle cx="68" cy="68" r="4" fill="#10284e"/></svg>
+    <svg viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="28" fill="#0d1b2e" stroke="#d6ad55" stroke-width="4"/><rect x="25" y="25" width="70" height="70" rx="18" fill="#f7f3e9"/><circle cx="43" cy="43" r="6" fill="#12243b"/><circle cx="77" cy="43" r="6" fill="#12243b"/><circle cx="60" cy="60" r="6" fill="#12243b"/><circle cx="43" cy="77" r="6" fill="#12243b"/><circle cx="77" cy="77" r="6" fill="#12243b"/></svg>
   </div>
   <div class="welcome-kicker">اللعبة تجمعنا</div>
   <h1>أكرم <span>لودو</span></h1>
@@ -216,7 +234,8 @@ function rattle(){
   tone(210,120,.055,'triangle',.14,.67,ctx);
 }
 function face(p,n){$('d'+p).innerHTML=[0,1,2,3,4,5,6,7,8].map(k=>'<i class="'+(PIPS[n].includes(k)?'on':'')+'"></i>').join('')}
-function enterGame(n){$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}\nfunction start(n){seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw()}
+function enterGame(n){$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}
+function start(n){seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw()}
 const cell=(p,t)=>(p*13+t)%52;
 function legal(){if(dice==null||winner!=null)return[];return[0,1,2,3].filter(i=>{const t=T[seats[turn]][i];return t<0?dice==6:t+dice<=56})}
 function next(){dice=null;messageKey=0;turn=(turn+1)%seats.length}
@@ -374,7 +393,8 @@ $('board').onclick=e=>{
   if(best!=null)move(best)
 };
 $('langs').onclick=e=>{if(e.target.dataset.l){lang=e.target.dataset.l;draw()}};
-// The polished welcome screen lets players choose their match size first.\nstart(2);
+// The polished welcome screen lets players choose their match size first.
+start(2);
 </script>
 </body>
 </html>
