@@ -86,7 +86,31 @@ function moveValue(m,p){
  if(settings.difficulty==="smart"){const partner=(p+2)%4;if(hands[partner].length<=2)value-=pip*.55;const o1=(p+1)%4,o2=(p+3)%4;if(hands[o1].length<=2||hands[o2].length<=2)value+=counts[exposed]*1.7;if(t[0]===t[1])value+=1.3}
  else if(settings.difficulty==="easy")value=pip*.4+Math.random()*8;return value;
 }
-function chooseBotMove(p,moves){if(settings.difficulty==="easy")return moves[Math.floor(Math.random()*moves.length)];return moves.map(m=>({m:m,v:moveValue(m,p)+Math.random()*.6})).sort((a,b)=>b.v-a.v)[0].m}
+function chooseBotMove(p,moves){
+ if(settings.difficulty==="easy")return moves[Math.floor(Math.random()*moves.length)];
+ const scored=moves.map(m=>{
+  let value=moveValue(m,p)+Math.random()*.25;
+  if(settings.difficulty==="smart"){
+   const tile=m.tile,partner=(p+2)%4,opp=(p+1)%4,opp2=(p+3)%4;
+   const left=m.side==="left"?(tile[0]===ends[0]?tile[1]:tile[0]):ends[0];
+   const right=m.side==="right"?(tile[0]===ends[1]?tile[1]:tile[0]):ends[1];
+   const remaining=hands[p].filter((x,i)=>i!==m.index);
+   const teamHands=[...remaining,...hands[partner]];
+   const teamControl=[0,1,2,3,4,5,6].map(n=>teamHands.reduce((sum,t)=>sum+(t[0]===n)+(t[1]===n),0));
+   const rivalHands=[...hands[opp],...hands[opp2]];
+   const rivalControl=[0,1,2,3,4,5,6].map(n=>rivalHands.reduce((sum,t)=>sum+(t[0]===n)+(t[1]===n),0));
+   value+=(teamControl[left]+teamControl[right])*1.25;
+   value-=(rivalControl[left]+rivalControl[right])*.85;
+   const nextHasMove=hands[opp].some(t=>t[0]===left||t[1]===left||t[0]===right||t[1]===right);
+   if(!nextHasMove)value+=4.5;
+   if(hands[partner].length<=2)value-=pipTotal(tile)*1.1;
+   if(hands[opp].length<=2||hands[opp2].length<=2)value+=pipTotal(tile)*.45;
+   if(tile[0]===tile[1]&&remaining.some(t=>t[0]===tile[0]||t[1]===tile[0]))value+=2.5;
+  }
+  return {m,v:value};
+ });
+ return scored.sort((a,b)=>b.v-a.v)[0].m;
+}
 function scheduleBot(){clearTimeout(botTimer);const id=roundId;botTimer=setTimeout(()=>{if(!started||roundOver||turn===0||id!==roundId)return;botTurn(id)},settings.difficulty==="smart"?650:500)}
 function botTurn(id){if(id!==roundId||roundOver||turn===0)return;const p=turn,moves=getMoves(p);if(moves.length){const m=chooseBotMove(p,moves);applyMove(p,m.index,m.side);return}passes++;setLog(names[p]+" مرّر الدور، ما عندوش حجر يركب.");turn=(p+1)%4;render();if(passes>=4){finishBlocked();return}if(turn===0){setStatus(getMoves(0).length?"دورك!":"ما عندكش حركة — مرّر الدور.");return}scheduleBot()}
 function passHuman(){if(!started||roundOver||turn!==0)return;if(getMoves(0).length){setStatus("عندك حجر يركب! ما تقدرش تمرّر في هذه الحالة.");return}passes++;setLog("مرّرت الدور. ما عندكش حركة صالحة.");turn=1;render();if(passes>=4){finishBlocked();return}scheduleBot()}
