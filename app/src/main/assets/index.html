@@ -278,7 +278,7 @@ function enterGame(n){aiMode=false;stopWelcomeMusic();$('welcome').style.display
 function enterAI(){enterGame(4);aiMode=true;turn=0;draw();scheduleAI()}
 function showDomino(){stopWelcomeMusic();$('welcome').style.display='none';$('gameScreen').hidden=true;dominoStart()}
 function chooseAIMove(){const opts=legal();if(opts.length<2)return opts[0];const p=seats[turn],lvl=localStorage.getItem('akram_ai_level')||'normal';const rank=opts.map(i=>{let t=T[p][i],to=t<0?0:t+dice,v=t<0?12:to*1.2;if(to===56)v+=100;if(to<=50&&!SAFE.includes(cell(p,to)))for(const o of seats)if(o!==p&&T[o].some(z=>z>=0&&z<=50&&cell(o,z)===cell(p,to)))v+=lvl==='hard'?55:30;if(to<=50&&SAFE.includes(cell(p,to)))v+=8;return{i,v}}).sort((a,b)=>b.v-a.v);return lvl==='easy'?opts[Math.floor(Math.random()*opts.length)]:rank[0].i}
-function scheduleAI(){if(!aiMode||winner!=null||busy||seats[turn]===0)return;aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;if(dice==null){roll();aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;const opts=legal();if(opts.length)move(chooseAIMove());else{next();draw();scheduleAI()}},1100)}else{const opts=legal();if(opts.length)move(opts[Math.floor(Math.random()*opts.length)]);else{next();draw();scheduleAI()}}},650)}
+function scheduleAI(){if(!aiMode||winner!=null||busy||seats[turn]===0)return;aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;if(dice==null){roll();aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;const opts=legal();if(opts.length)move(chooseAIMove());else{next();draw();scheduleAI()}},1100)}else{const opts=legal();if(opts.length)move(chooseAIMove());else{next();draw();scheduleAI()}}},650)}
 function start(n){if(aiTimer)clearTimeout(aiTimer);seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw();if(aiMode)scheduleAI()}
 const cell=(p,t)=>(p*13+t)%52;
 function legal(){if(dice==null||winner!=null)return[];return[0,1,2,3].filter(i=>{const t=T[seats[turn]][i];return t<0?dice==6:t+dice<=56})}
@@ -300,8 +300,8 @@ function roll(){
     if(id!=game)return;
     face(q,v);busy=false;dice=v;if(v===6)sixSfx();
     if(!legal().length){
-      if(v===6){dice=null;messageKey=11;busy=true;draw();setTimeout(()=>{if(id!=game)return;busy=false;draw()},900);return}
-      messageKey=12;busy=true;draw();setTimeout(()=>{if(id!=game)return;busy=false;next();draw()},900);return;
+      if(v===6){dice=null;messageKey=11;busy=true;draw();setTimeout(()=>{if(id!=game)return;busy=false;draw();if(aiMode)scheduleAI()},900);return}
+      messageKey=12;busy=true;draw();setTimeout(()=>{if(id!=game)return;busy=false;next();draw();if(aiMode)scheduleAI()},900);return;
     }
     draw();
     if(legal().length===1)setTimeout(()=>{const l=legal();if(id==game&&!busy&&dice!=null&&l.length===1)move(l[0])},350);
