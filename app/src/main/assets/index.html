@@ -69,7 +69,21 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
 \n</style>
 </head>
 <body>
-<main>
+<section id="welcome" aria-label="واجهة البداية">
+  <div class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="28" fill="#10284e" stroke="#ffd84a" stroke-width="5"/><rect x="23" y="23" width="34" height="34" rx="9" fill="#ef4444"/><rect x="63" y="23" width="34" height="34" rx="9" fill="#22c55e"/><rect x="23" y="63" width="34" height="34" rx="9" fill="#38bdf8"/><rect x="63" y="63" width="34" height="34" rx="9" fill="#facc15"/><circle cx="60" cy="60" r="22" fill="#fff" stroke="#10284e" stroke-width="4"/><circle cx="52" cy="52" r="4" fill="#10284e"/><circle cx="68" cy="68" r="4" fill="#10284e"/></svg>
+  </div>
+  <div class="welcome-kicker">اللعبة تجمعنا</div>
+  <h1>أكرم <span>لودو</span></h1>
+  <p class="welcome-sub">اللعب أحلى مع العائلة والأصحاب</p>
+  <div class="welcome-actions">
+    <button class="start-choice" onclick="enterGame(2)">👥 لعب ثنائي <small>لاعبان · مواجهة مباشرة</small></button>
+    <button class="start-choice" onclick="enterGame(4)">🎉 لعب جماعي <small>4 لاعبين · أجواء حماسية</small></button>
+  </div>
+  <div class="welcome-foot">🎲 ارْمِ النرد · حرّك القطع · اربح الجولة</div>
+</section>
+
+<main id="gameScreen" hidden>
 <h1 id="title"></h1>
 <div id="menu"></div>
 <div class="scoreboard" id="scoreboard"></div>
