@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#155091">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="أساطير اللودو">
-<title>أساطير اللودو</title>
+<meta name="apple-mobile-web-app-title" content="أكرم لودو">
+<title>أكرم لودو | لعبة اللودو</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23155091'/%3E%3Crect x='14' y='14' width='100' height='100' rx='18' fill='%23ffd916'/%3E%3Crect x='22' y='22' width='40' height='40' rx='8' fill='%23e8232a'/%3E%3Crect x='66' y='22' width='40' height='40' rx='8' fill='%2305a64b'/%3E%3Crect x='22' y='66' width='40' height='40' rx='8' fill='%2321a6f5'/%3E%3Crect x='66' y='66' width='40' height='40' rx='8' fill='%23ffd916'/%3E%3Ccircle cx='64' cy='64' r='22' fill='%23fff' stroke='%230e1440' stroke-width='5'/%3E%3Cpath d='M64 47l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z' fill='%23ffd916' stroke='%230e1440' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='26' fill='%23155091'/%3E%3Crect x='14' y='14' width='100' height='100' rx='18' fill='%23ffd916'/%3E%3Crect x='22' y='22' width='40' height='40' rx='8' fill='%23e8232a'/%3E%3Crect x='66' y='22' width='40' height='40' rx='8' fill='%2305a64b'/%3E%3Crect x='22' y='66' width='40' height='40' rx='8' fill='%2321a6f5'/%3E%3Crect x='66' y='66' width='40' height='40' rx='8' fill='%23ffd916'/%3E%3Ccircle cx='64' cy='64' r='22' fill='%23fff' stroke='%230e1440' stroke-width='5'/%3E%3Cpath d='M64 47l5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2z' fill='%23ffd916' stroke='%230e1440' stroke-width='2.5'/%3E%3C/svg%3E">
 <meta name="claude:search" content="A Ludo board game for two to four players sharing one phone. Tap to roll the die, then tap a token to move it. Arabic first, with French and English.">
@@ -50,7 +50,23 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
 @media(max-width:380px){main{padding:8px}.slot{height:76px;padding:0 6px}.slot-name{max-width:56px;font-size:14px}.die{width:54px;height:54px;border-radius:17px}.die i{width:9px;height:9px}#status{font-size:19px}button{font-size:16px;padding:7px 11px}}
 #roll{width:100%;font-size:26px;padding:14px;border:0;color:#0e1440;font-weight:900}
 #roll:disabled{opacity:.6}
-</style>
+#welcome{position:relative;isolation:isolate;overflow:hidden;min-height:100svh;box-sizing:border-box;padding:34px 22px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 20%,#235d9c 0,#123b70 42%,#081b38 100%);color:#fff}
+#welcome:before,#welcome:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;border:1px solid #ffd84a30;border-radius:42px;transform:rotate(30deg)}
+#welcome:before{top:-70px;right:-70px}#welcome:after{bottom:-90px;left:-70px}
+.welcome-glow{position:absolute;z-index:-1;width:260px;height:260px;top:10%;border-radius:50%;background:#ffd84a12;filter:blur(28px)}
+.brand-mark{width:116px;height:116px;filter:drop-shadow(0 12px 24px #0005);margin-bottom:18px}
+.brand-mark svg{width:100%;height:100%}
+.welcome-kicker{font-size:13px;letter-spacing:2px;color:#ffe68b;font-weight:900}
+#welcome h1{font-size:clamp(38px,12vw,58px);margin:0;color:#fff;line-height:1.35;text-shadow:0 5px 20px #0004}
+#welcome h1 span{color:#ffd84a}
+.welcome-sub{font-size:16px;color:#d9e8ff;margin:6px 0 28px}
+.welcome-actions{width:min(100%,340px);display:grid;gap:12px}
+.start-choice{display:flex;flex-direction:column;gap:4px;text-align:center;padding:16px 18px;border:1px solid #ffd84a;border-radius:18px;background:linear-gradient(135deg,#ffd84a,#f5b82e);color:#10284e;font-size:20px;font-weight:900;box-shadow:0 7px 0 #9a681b,0 12px 24px #0003;transition:transform .15s}
+.start-choice:active{transform:translateY(4px);box-shadow:0 3px 0 #9a681b}
+.start-choice small{font-size:12px;font-weight:700;opacity:.8}
+.welcome-foot{font-size:13px;color:#c6d9f4;margin-top:30px}
+#gameScreen[hidden]{display:none!important}
+\n</style>
 </head>
 <body>
 <main>
@@ -84,9 +100,9 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
 </main>
 <script>
 const W={
-ar:['أساطير اللودو','لاعبين','الدور:','ارمِ النرد','اختر قطعة','الفائز:','أنا','الأخضر','سيتو','الأزرق','ما كاش حركة','ستة! عندك رمية أخرى','ما كاش حركة، الدور للاعب التالي','فوز','تصفير','الأسماء','حفظ','جولة جديدة','الأحمر','الأخضر','الأصفر','الأزرق','صوت','صامت'],
-fr:['Ludo Legends','joueurs','Tour :','Lancer le dé','Choisissez un pion','Gagnant :','Moi','Vert','Sito','Bleu','aucun coup','Six ! Vous rejouez','Aucun coup, au joueur suivant','V','Réinit.','Noms','Enregistrer','Rejouer','Rouge','Vert','Jaune','Bleu','Son','Muet'],
-en:['Ludo Legends','players','Turn:','Roll the die','Pick a token','Winner:','Me','Green','Sito','Blue','no move','Six! Roll again','No moves, next player','W','Reset','Names','Save','Play again','Red','Green','Yellow','Blue','Sound','Muted']};
+ar:['أكرم لودو','لاعبين','الدور:','ارمِ النرد','اختر قطعة','الفائز:','أنا','الأخضر','سيتو','الأزرق','ما كاش حركة','ستة! عندك رمية أخرى','ما كاش حركة، الدور للاعب التالي','فوز','تصفير','الأسماء','حفظ','جولة جديدة','الأحمر','الأخضر','الأصفر','الأزرق','صوت','صامت'],
+fr:['Akram Ludo','joueurs','Tour :','Lancer le dé','Choisissez un pion','Gagnant :','Moi','Vert','Sito','Bleu','aucun coup','Six ! Vous rejouez','Aucun coup, au joueur suivant','V','Réinit.','Noms','Enregistrer','Rejouer','Rouge','Vert','Jaune','Bleu','Son','Muet'],
+en:['Akram Ludo','players','Turn:','Roll the die','Pick a token','Winner:','Me','Green','Sito','Blue','no move','Six! Roll again','No moves, next player','W','Reset','Names','Save','Play again','Red','Green','Yellow','Blue','Sound','Muted']};
 const C=['#e8232a','#05a64b','#ffd916','#21a6f5'],SAFE=[0,8,13,21,26,34,39,47];
 const TRACK='1,6 2,6 3,6 4,6 5,6 6,5 6,4 6,3 6,2 6,1 6,0 7,0 8,0 8,1 8,2 8,3 8,4 8,5 9,6 10,6 11,6 12,6 13,6 14,6 14,7 14,8 13,8 12,8 11,8 10,8 9,8 8,9 8,10 8,11 8,12 8,13 8,14 7,14 6,14 6,13 6,12 6,11 6,10 6,9 5,8 4,8 3,8 2,8 1,8 0,8 0,7 0,6'.split(' ').map(s=>s.split(',').map(Number));
 const BASE=[[0,0],[9,0],[9,9],[0,9]],HOME=[k=>[k+1,7],k=>[7,k+1],k=>[13-k,7],k=>[7,13-k]];
@@ -186,7 +202,7 @@ function rattle(){
   tone(210,120,.055,'triangle',.14,.67,ctx);
 }
 function face(p,n){$('d'+p).innerHTML=[0,1,2,3,4,5,6,7,8].map(k=>'<i class="'+(PIPS[n].includes(k)?'on':'')+'"></i>').join('')}
-function start(n){seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw()}
+function enterGame(n){$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}\nfunction start(n){seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw()}
 const cell=(p,t)=>(p*13+t)%52;
 function legal(){if(dice==null||winner!=null)return[];return[0,1,2,3].filter(i=>{const t=T[seats[turn]][i];return t<0?dice==6:t+dice<=56})}
 function next(){dice=null;messageKey=0;turn=(turn+1)%seats.length}
@@ -344,7 +360,7 @@ $('board').onclick=e=>{
   if(best!=null)move(best)
 };
 $('langs').onclick=e=>{if(e.target.dataset.l){lang=e.target.dataset.l;draw()}};
-start(2);
+// The polished welcome screen lets players choose their match size first.\nstart(2);
 </script>
 </body>
 </html>
