@@ -64,8 +64,12 @@ function startParty(){scores=[0,0];newRound()}
 function newRound(){
  clearTimeout(botTimer);roundId++;hands=[[],[],[],[]];chain=[];ends=[null,null];passes=0;openingTile=null;roundOver=false;started=true;suggested=-1;
  const deck=shuffle(makeDeck());for(let i=0;i<28;i++)hands[i%4].push(deck[i]);hands.forEach(sortHand);
- let best=-1,starter=0;hands.forEach((h,p)=>h.forEach(t=>{if(t[0]===t[1]&&t[0]>best){best=t[0];starter=p}}));openingTile=[best,best];turn=starter;
- setLog("بدأت جولة جديدة. "+names[starter]+" معه أعلى دبل ("+best+"|"+best+") وهو يفتتح اللعب.");setStatus(turn===0?"معك أعلى دبل! افتح به الجولة.":"البداية مع "+names[turn]+".");render();if(turn!==0)scheduleBot();
+ let bestDouble=-1,starter=0,opening=null;
+ hands.forEach((h,p)=>h.forEach(t=>{if(t[0]===t[1]&&t[0]>bestDouble){bestDouble=t[0];starter=p;opening=t.slice()}}));
+ let openingLabel="أعلى دبل ("+bestDouble+"|"+bestDouble+")";
+ if(!opening){let bestPips=-1;hands.forEach((h,p)=>h.forEach(t=>{const value=pipTotal(t);if(value>bestPips){bestPips=value;starter=p;opening=t.slice()}}));openingLabel="أعلى حجر ("+opening[0]+"|"+opening[1]+") — ما كان حتى دوبل في التوزيع";}
+ openingTile=opening;turn=starter;
+ setLog("بدأت جولة جديدة. "+names[starter]+" معه "+openingLabel+" وهو يفتتح اللعب.");setStatus(turn===0?"معك حجر البداية! افتح به الجولة.":"البداية مع "+names[turn]+".");render();if(turn!==0)scheduleBot();
 }
 function applyMove(p,index,side){
  if(roundOver||p!==turn||!hands[p][index])return false;const original=hands[p][index].slice();if(!legalSides(original).includes(side))return false;let placed;
