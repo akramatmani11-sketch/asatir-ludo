@@ -68,26 +68,57 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
 #gameScreen[hidden]{display:none!important}
 
 
-/* Akram Ludo: refined, calm, animated welcome */
-#welcome{background:radial-gradient(ellipse at 50% 18%,#263d59 0,#14263d 48%,#091321 100%);}
-#welcome:before,#welcome:after{border-color:#d6ad5520;border-radius:50%;width:260px;height:260px;}
-.welcome-glow{background:#d6ad5515;}
-.brand-mark{animation:brandFloat 3.8s ease-in-out infinite;}
-@keyframes brandFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-.welcome-kicker{color:#d6ad55;letter-spacing:1px;}
-#welcome h1{font-size:clamp(42px,13vw,62px);letter-spacing:-1px;}
-#welcome h1 span{color:#d6ad55;}
-.welcome-sub{color:#c2ccda;}
-.welcome-actions{gap:14px;}
-.start-choice{background:linear-gradient(145deg,#e2c477,#c49a43);border:1px solid #f3dfa5;color:#14243a;box-shadow:0 5px 0 #80642e,0 14px 28px #0004;border-radius:20px;transition:transform .2s,filter .2s;}
-.start-choice:active{transform:scale(.98) translateY(2px);filter:brightness(.96);}
-.start-choice small{color:#293b50;}
-.welcome-foot{color:#8f9fb5;}
-
+/* Akram Ludo: energetic animated royal-blue and gold welcome */
+#welcome{
+  background:
+    radial-gradient(ellipse at 18% 18%,#2365ad99 0,transparent 38%),
+    radial-gradient(ellipse at 84% 72%,#174b8a99 0,transparent 42%),
+    linear-gradient(128deg,#071629,#102d50 42%,#091b31 72%,#142d4b);
+  background-size:150% 150%;
+  animation:welcomeGradient 13s ease-in-out infinite alternate;
+}
+@keyframes welcomeGradient{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+#welcome:before,#welcome:after{border-color:#e4bd6540;border-radius:50%;width:270px;height:270px;animation:orbitDrift 18s ease-in-out infinite alternate}
+#welcome:before{top:-110px;right:-90px}
+#welcome:after{bottom:-140px;left:-100px;animation-delay:-8s}
+@keyframes orbitDrift{from{transform:translate3d(-12px,0,0) scale(.88)}to{transform:translate3d(20px,24px,0) scale(1.12)}}
+.welcome-scene{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#welcome>.brand-mark,#welcome>.welcome-kicker,#welcome>h1,#welcome>.welcome-sub,#welcome>.welcome-actions,#welcome>.welcome-foot{position:relative;z-index:2}
+.aurora{position:absolute;display:block;width:58vw;height:58vw;max-width:360px;max-height:360px;border-radius:50%;filter:blur(38px);opacity:.27;will-change:transform}
+.aurora-one{top:8%;left:-20%;background:#2678d5;animation:auroraFloat 12s ease-in-out infinite alternate}
+.aurora-two{right:-22%;bottom:8%;background:#b88b3c;opacity:.17;animation:auroraFloat 16s ease-in-out infinite alternate-reverse}
+@keyframes auroraFloat{from{transform:translate3d(0,0,0) scale(.85)}to{transform:translate3d(45px,-35px,0) scale(1.2)}}
+.floating-die{position:absolute;width:62px;height:62px;border-radius:19px;border:1px solid #f0d18a99;background-color:#e7d5ad;box-shadow:0 14px 34px #0005,inset 0 2px 5px #fff;opacity:.20;transform:rotate(24deg);background-image:radial-gradient(circle at 25% 25%,#193553 0 4px,transparent 4.7px),radial-gradient(circle at 75% 25%,#193553 0 4px,transparent 4.7px),radial-gradient(circle at 50% 50%,#193553 0 4px,transparent 4.7px),radial-gradient(circle at 25% 75%,#193553 0 4px,transparent 4.7px),radial-gradient(circle at 75% 75%,#193553 0 4px,transparent 4.7px),linear-gradient(145deg,#fff8e5,#c9a65e)}
+.die-one{top:17%;left:8%;animation:dieFloatOne 10s ease-in-out infinite}
+.die-two{right:7%;bottom:17%;width:43px;height:43px;border-radius:14px;opacity:.16;animation:dieFloatTwo 12s ease-in-out infinite}
+.die-three{right:13%;top:27%;width:27px;height:27px;border-radius:9px;opacity:.13;animation:dieFloatOne 14s ease-in-out infinite reverse}
+@keyframes dieFloatOne{0%,100%{transform:translate3d(0,0,0) rotate(24deg)}50%{transform:translate3d(15px,-28px,0) rotate(72deg)}}
+@keyframes dieFloatTwo{0%,100%{transform:translate3d(0,0,0) rotate(-18deg)}50%{transform:translate3d(-22px,20px,0) rotate(35deg)}}
+.spark{position:absolute;width:6px;height:6px;border-radius:50%;background:#f5d58d;box-shadow:0 0 12px 3px #e4bd6577;animation:sparkPulse 3s ease-in-out infinite}
+.spark-a{top:24%;right:24%}.spark-b{bottom:28%;left:25%;animation-delay:-1.2s}.spark-c{top:62%;right:12%;animation-delay:-2s}
+@keyframes sparkPulse{0%,100%{opacity:.22;transform:scale(.65)}50%{opacity:1;transform:scale(1.55)}}
+.brand-mark{animation:brandFloat 3.8s ease-in-out infinite;filter:drop-shadow(0 15px 30px #0008) drop-shadow(0 0 18px #d6ad5540)}
+@keyframes brandFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-9px) rotate(2deg)}}
+.welcome-kicker{color:#e8c879;letter-spacing:1.5px;text-shadow:0 0 18px #e2bc6755}
+#welcome h1{font-size:clamp(42px,13vw,62px);letter-spacing:-1px;text-shadow:0 6px 30px #0008}
+#welcome h1 span{color:#e2bd69;text-shadow:0 0 24px #e2bd6955}
+.welcome-sub{color:#d5e1f0;text-shadow:0 2px 12px #0008}
+.welcome-actions{gap:14px}
+.start-choice{background:linear-gradient(120deg,#f0d891,#c79a45,#f0d891);background-size:200% 100%;border:1px solid #fff0bf;color:#10243b;box-shadow:0 5px 0 #80602c,0 14px 32px #0005,0 0 24px #d6ad5522;border-radius:20px;transition:transform .2s,filter .2s;animation:buttonShimmer 5s ease-in-out infinite}
+@keyframes buttonShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.start-choice:active{transform:scale(.98) translateY(2px);filter:brightness(.96)}
+.start-choice small{color:#293b50}
+.welcome-foot{color:#b3c3d7}
+/* Glossy 3D Ludo pawns */
 </style>
 </head>
 <body>
 <section id="welcome" aria-label="واجهة البداية">
+  <div class="welcome-scene" aria-hidden="true">
+    <i class="aurora aurora-one"></i><i class="aurora aurora-two"></i>
+    <i class="floating-die die-one"></i><i class="floating-die die-two"></i><i class="floating-die die-three"></i>
+    <i class="spark spark-a"></i><i class="spark spark-b"></i><i class="spark spark-c"></i>
+  </div>
   <div class="brand-mark" aria-hidden="true">
     <svg viewBox="0 0 120 120"><rect x="8" y="8" width="104" height="104" rx="28" fill="#0d1b2e" stroke="#d6ad55" stroke-width="4"/><rect x="25" y="25" width="70" height="70" rx="18" fill="#f7f3e9"/><circle cx="43" cy="43" r="6" fill="#12243b"/><circle cx="77" cy="43" r="6" fill="#12243b"/><circle cx="60" cy="60" r="6" fill="#12243b"/><circle cx="43" cy="77" r="6" fill="#12243b"/><circle cx="77" cy="77" r="6" fill="#12243b"/></svg>
   </div>
@@ -299,16 +330,38 @@ const g=$('board').getContext('2d');
 function box(x,y,w,c){g.fillStyle=c;g.fillRect(x,y,w,w);g.strokeRect(x,y,w,w)}
 function star(x,y,r,c){g.beginPath();for(let k=0;k<10;k++){const a=k*Math.PI/5-Math.PI/2,d=k%2?r*.45:r;g.lineTo(x+d*Math.cos(a),y+d*Math.sin(a))}g.closePath();g.fillStyle=c;g.fill();g.stroke()}
 function pawn(x,y,c){
-  g.save();g.translate(x,y+.34);g.scale(1.35,1.35);g.translate(-x,-y-.34);
-  g.fillStyle='#0006';g.beginPath();g.ellipse(x,y+.33,.22,.09,0,0,7);g.fill();
-  const cy=y-.22;
-  g.beginPath();g.arc(x,cy,.36,Math.PI*.85,Math.PI*.15);g.lineTo(x,y+.34);g.closePath();
-  g.fillStyle=c;g.fill();
-  g.lineWidth=.11;g.strokeStyle='#fff';g.stroke();
-  g.lineWidth=.03;g.strokeStyle='#0e1440';g.stroke();
-  g.lineWidth=.04;
-  dot(x,cy,.15,'#fff');
-  g.restore()
+  g.save();
+  g.translate(x,y);
+  g.scale(1.18,1.18);
+  // Soft cast shadow and a wide polished pedestal.
+  g.beginPath();g.ellipse(0,.34,.34,.115,0,0,Math.PI*2);
+  g.fillStyle='rgba(0,0,0,.34)';g.fill();
+  const base=g.createLinearGradient(-.3,.25,.3,.38);
+  base.addColorStop(0,'#24364c');base.addColorStop(.28,c);base.addColorStop(.72,c);base.addColorStop(1,'#24364c');
+  g.beginPath();g.ellipse(0,.27,.32,.13,0,0,Math.PI*2);
+  g.fillStyle=base;g.fill();g.lineWidth=.035;g.strokeStyle='rgba(255,255,255,.9)';g.stroke();
+  // Flared body, like a premium board-game pawn.
+  g.beginPath();g.moveTo(-.13,-.12);
+  g.bezierCurveTo(-.10,.06,-.25,.17,-.26,.25);
+  g.quadraticCurveTo(-.27,.32,-.16,.33);
+  g.lineTo(.16,.33);
+  g.quadraticCurveTo(.27,.32,.26,.25);
+  g.bezierCurveTo(.25,.17,.10,.06,.13,-.12);
+  g.closePath();
+  const body=g.createLinearGradient(-.27,0,.25,.08);
+  body.addColorStop(0,'#17304a');body.addColorStop(.20,c);body.addColorStop(.48,'#ffffff');body.addColorStop(.64,c);body.addColorStop(1,'#142a43');
+  g.fillStyle=body;g.fill();
+  g.lineWidth=.045;g.strokeStyle='rgba(255,255,255,.88)';g.stroke();
+  // Rounded crown.
+  const crown=g.createRadialGradient(-.10,-.34,.025,0,-.25,.29);
+  crown.addColorStop(0,'#ffffff');crown.addColorStop(.22,c);crown.addColorStop(.78,c);crown.addColorStop(1,'#14243a');
+  g.beginPath();g.arc(0,-.24,.27,0,Math.PI*2);g.fillStyle=crown;g.fill();
+  g.lineWidth=.04;g.strokeStyle='rgba(255,255,255,.95)';g.stroke();
+  // Small reflective glint and gold collar.
+  g.beginPath();g.ellipse(-.085,-.34,.055,.085,-.45,0,Math.PI*2);g.fillStyle='rgba(255,255,255,.78)';g.fill();
+  g.beginPath();g.ellipse(0,.105,.17,.045,0,0,Math.PI*2);
+  g.fillStyle='#e6c474';g.fill();g.lineWidth=.018;g.strokeStyle='#fff0bd';g.stroke();
+  g.restore();
 }
 function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill();g.stroke()}
 function renderScoreboard(){
