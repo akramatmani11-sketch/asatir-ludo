@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Domino DZ">
 <meta name="theme-color" content="#071d16"><meta name="description" content="Domino DZ — الدومينو الجزائرية، زوج ضد زوج">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><title>Domino DZ | الدومينو الجزائرية</title>
 <style>
@@ -24,14 +24,14 @@ main{max-width:1100px;margin:auto;padding:15px 17px 24px}.scorebar{display:grid;
 <section class="scorebar"><div class="team-card"><div class="team-label">🟢 فريقك • أنت + شريكك</div><div class="team-score" id="score0">0</div></div><div class="target"><strong>PARTIE</strong><small>الهدف 100 نقطة</small></div><div class="team-card enemy"><div class="team-label">الفريق المنافس 🔴</div><div class="team-score" id="score1">0</div></div></section>
 <section class="board" aria-label="طاولة الدومينو">
 <div class="seat top" id="seat2"><div class="avatar">🤖</div><div class="seat-copy">شريكك<small>فريقك</small></div></div><div class="seat left" id="seat1"><div class="avatar">🧠</div><div class="seat-copy">منافس 1<small>الخصم</small></div></div><div class="seat right" id="seat3"><div class="avatar">🎯</div><div class="seat-copy">منافس 2<small>الخصم</small></div></div><div class="seat bottom" id="seat0"><div class="avatar">😎</div><div class="seat-copy">أنت<small>لاعب</small></div></div>
-<div class="play-area"><div class="turn-pill"><span class="pulse"></span><span id="turnLabel">جاهز للعب</span></div><div class="chain-frame"><div class="chain" id="chain"><span class="chain-empty">ابدأ الجولة، والطاولة تستناك 🁣</span></div></div><div class="ends"><span>الطرف الأيسر <b id="end0">—</b></span><span>الطرف الأيمن <b id="end1">—</b></span></div><div class="board-note" id="status">اضغط «ابدأ البارتي» للدخول إلى اللعب</div></div>
+<div class="play-area"><div class="turn-pill" aria-live="polite"><span class="pulse"></span><span id="turnLabel">جاهز للعب</span></div><div class="chain-frame"><div class="chain" id="chain"><span class="chain-empty">ابدأ الجولة، والطاولة تستناك 🁣</span></div></div><div class="ends"><span>الطرف الأيسر <b id="end0">—</b></span><span>الطرف الأيمن <b id="end1">—</b></span></div><div class="board-note" id="status" aria-live="polite">اضغط «ابدأ البارتي» للدخول إلى اللعب</div></div>
 </section>
 <section class="hand-panel"><div class="hand-head"><div class="hand-title">أحجارك <span style="color:var(--gold)">🁣</span></div><div class="hand-count" id="count">7 أحجار</div></div><div class="hand" id="hand"><span style="color:#7fa18b;font-size:11px">أحجارك تظهر هنا بعد بداية الجولة</span></div><div class="side-choice" id="sideChoice" style="display:none"><span>الحجر يركب من الجهتين — اختار:</span><button class="btn secondary" id="playLeft">← اليسار</button><button class="btn secondary" id="playRight">اليمين →</button></div><div class="controls"><button class="btn secondary" id="passBtn" disabled>تمرير الدور</button><button class="btn secondary" id="hintBtn" disabled>✦ أعطني تلميحًا</button><button class="btn" id="newRoundBtn">جولة جديدة</button></div></section>
 <div class="logline" id="logline">🇩🇿 أهلاً بك في Domino DZ — العب مع شريكك ضد فريقين آليين.</div><div class="below"><span>DOMINO DZ <b>🇩🇿</b></span><span>العب بذكاء… وخلّي الدوبل يهدر!</span></div>
 </main>
 <div class="overlay" id="welcome"><div class="modal"><div class="hero-mark"></div><h1>DOMINO DZ</h1><p>رجّع جو القعدة الجزائرية! أربعة لاعبين، فريقان، وتحدّي حتى 100 نقطة. أنت وشريكك في مواجهة زوج منافسين.</p><div class="chips"><span class="chip">🇩🇿 هوية جزائرية</span><span class="chip">🁣 28 حجر</span><span class="chip">🤖 خصوم آليون</span><span class="chip">🏆 100 نقطة</span></div><button class="btn" id="startBtn">ابدأ البارتي ⚡</button><button class="btn secondary" id="welcomeSettings">إعدادات اللعب</button><span class="modal-note">تلعب الآن دون إنترنت ضد الذكاء الاصطناعي. اللعب الجماعي عبر الشبكة يحتاج خادمًا منفصلًا.</span></div></div>
 <div class="overlay" id="settingsModal" style="display:none"><div class="modal"><h1>إعدادات اللعب</h1><p>اختار الجو اللي يناسبك.</p><div class="settings-row"><span>مستوى الذكاء الاصطناعي</span><select id="difficulty"><option value="easy">سهل</option><option value="normal" selected>متوسط</option><option value="smart">ذكي</option></select></div><div class="settings-row"><span>المؤثرات الصوتية</span><select id="soundSelect"><option value="on">مفعّلة</option><option value="off">صامت</option></select></div><div class="settings-row"><span>التلميحات</span><select id="hintsSelect"><option value="on">مفعّلة</option><option value="off">مخفية</option></select></div><button class="btn" id="saveSettings">حفظ الإعدادات</button><button class="btn secondary" id="closeSettings">رجوع</button></div></div>
-<div class="overlay" id="statsModal" style="display:none"><div class="modal"><h1>سجلّك في اللعبة</h1><p>إحصائيات محفوظة على هذا الجهاز.</p><div class="stats-grid"><div class="stat"><b id="statPlayed">0</b><small>جولات</small></div><div class="stat"><b id="statWon">0</b><small>انتصارات</small></div><div class="stat"><b id="statRate">0%</b><small>نسبة الفوز</small></div></div><p id="statExtra">ابدأ اللعب لصناعة سجلك الأول.</p><button class="btn secondary" id="closeStats">رجوع</button><button class="btn" id="resetStats">تصفير الإحصائيات</button></div></div>
+<div class="overlay" id="statsModal" style="display:none"><div class="modal"><h1>سجلّك في اللعبة</h1><p>إحصائيات محفوظة على هذا الجهاز.</p><div class="stats-grid"><div class="stat"><b id="statPlayed">0</b><small>جولات</small></div><div class="stat"><b id="statWon">0</b><small>جولات فزت بها</small></div><div class="stat"><b id="statRate">0%</b><small>نسبة الفوز</small></div></div><p id="statExtra">ابدأ اللعب لصناعة سجلك الأول.</p><button class="btn secondary" id="closeStats">رجوع</button><button class="btn" id="resetStats">تصفير الإحصائيات</button></div></div>
 <div class="overlay" id="resultModal" style="display:none"><div class="modal"><div class="result-icon" id="resultIcon">🏆</div><h1 id="resultTitle">نهاية الجولة</h1><p id="resultText"></p><div class="result-scores"><span>فريقك<b id="resultScore0">0</b></span><span>المنافس<b id="resultScore1">0</b></span></div><button class="btn" id="nextRoundBtn">الجولة التالية</button><button class="btn secondary" id="newPartyBtn">بارتي جديدة من الصفر</button></div></div>
 <script>
 (function(){
@@ -39,7 +39,21 @@ main{max-width:1100px;margin:auto;padding:15px 17px 24px}.scorebar{display:grid;
 const $=id=>document.getElementById(id),STORAGE="domino-dz-v2",names=["أنت","منافس 1","شريكك","منافس 2"];
 let hands=[[],[],[],[]],chain=[],ends=[null,null],scores=[0,0],turn=0,passes=0,started=false,roundOver=false,openingTile=null,botTimer=null,roundId=0,suggested=-1,pendingMoveIndex=null;
 let settings={difficulty:"normal",sound:"on",hints:"on"},stats={played:0,won:0,points:0,winStreak:0,bestStreak:0},audio=null;
-function readStore(){try{const x=JSON.parse(localStorage.getItem(STORAGE)||"{}");if(x.settings)settings=Object.assign(settings,x.settings);if(x.stats)stats=Object.assign(stats,x.stats)}catch(e){}}
+function readStore(){
+ try{
+  const x=JSON.parse(localStorage.getItem(STORAGE)||"{}");
+  if(x.settings&&typeof x.settings==="object"){
+   settings.difficulty=["easy","normal","smart"].includes(x.settings.difficulty)?x.settings.difficulty:"normal";
+   settings.sound=x.settings.sound==="off"?"off":"on";
+   settings.hints=x.settings.hints==="off"?"off":"on";
+  }
+  if(x.stats&&typeof x.stats==="object"){
+   ["played","won","points","winStreak","bestStreak"].forEach(k=>{
+    const n=Number(x.stats[k]);stats[k]=Number.isFinite(n)&&n>=0?Math.floor(n):0;
+   });
+  }
+ }catch(e){}
+}
 function saveStore(){try{localStorage.setItem(STORAGE,JSON.stringify({settings:settings,stats:stats}))}catch(e){}}
 function teamOf(p){return p%2===0?0:1}function pipTotal(t){return t[0]+t[1]}function sameTile(a,b){return !!a&&!!b&&a[0]===b[0]&&a[1]===b[1]}
 function makeDeck(){const d=[];for(let a=0;a<=6;a++)for(let b=a;b<=6;b++)d.push([a,b]);return d}
@@ -57,19 +71,19 @@ function render(){
  $("score0").textContent=scores[0];$("score1").textContent=scores[1];$("end0").textContent=ends[0]===null?"—":ends[0];$("end1").textContent=ends[1]===null?"—":ends[1];
  $("chain").innerHTML=chain.length?chain.map(t=>tileMarkup(t,"")).join(""):'<span class="chain-empty">ابدأ الجولة، والطاولة تستناك 🁣</span>';$("count").textContent=hands[0].length+" أحجار";
  const hand=$("hand");hand.innerHTML="";
- hands[0].forEach((t,i)=>{const tmp=document.createElement("div");tmp.innerHTML=tileMarkup(t,"");const el=tmp.firstElementChild,legal=getMoves(0).some(m=>m.index===i);el.setAttribute("role","button");el.setAttribute("tabindex",legal&&turn===0&&!roundOver?"0":"-1");el.setAttribute("aria-label","حجر "+t[0]+" و "+t[1]);el.classList.toggle("suggested",i===suggested);const playableNow=started&&!roundOver&&turn===0&&legal;el.classList.toggle("disabled",!playableNow);el.setAttribute("aria-disabled",String(!playableNow));el.onclick=()=>{if(playableNow)playHuman(i)};el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&playableNow){e.preventDefault();playHuman(i)}};hand.appendChild(el)});
+ hands[0].forEach((t,i)=>{const tmp=document.createElement("div");tmp.innerHTML=tileMarkup(t,"");const el=tmp.firstElementChild,legal=getMoves(0).some(m=>m.index===i);el.setAttribute("role","button");el.setAttribute("tabindex",legal&&turn===0&&!roundOver?"0":"-1");el.setAttribute("aria-label","حجر "+t[0]+" و "+t[1]);el.classList.toggle("suggested",i===suggested||(!chain.length&&openingTile&&sameTile(t,openingTile)&&started&&turn===0));const playableNow=started&&!roundOver&&turn===0&&legal;el.classList.toggle("disabled",!playableNow);el.setAttribute("aria-disabled",String(!playableNow));el.onclick=()=>{if(playableNow)playHuman(i)};el.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&playableNow){e.preventDefault();playHuman(i)}};hand.appendChild(el)});
  const human=turn===0&&started&&!roundOver;if(!human){pendingMoveIndex=null;$("sideChoice").style.display="none"}$("turnLabel").textContent=!started?"جاهز للعب":roundOver?"انتهت الجولة":human?"دورك — اختار الحجر":"دور "+names[turn];$("passBtn").disabled=!(human&&getMoves(0).length===0);$("hintBtn").disabled=!(human&&getMoves(0).length>0&&settings.hints==="on");$("hintBtn").style.display=settings.hints==="on"?"":"none";setActiveSeats();
 }
 function startParty(){scores=[0,0];newRound()}
 function newRound(){
- clearTimeout(botTimer);roundId++;hands=[[],[],[],[]];chain=[];ends=[null,null];passes=0;openingTile=null;roundOver=false;started=true;suggested=-1;
+ clearTimeout(botTimer);roundId++;hands=[[],[],[],[]];chain=[];ends=[null,null];passes=0;openingTile=null;roundOver=false;started=true;suggested=-1;pendingMoveIndex=null;$("sideChoice").style.display="none";
  const deck=shuffle(makeDeck());for(let i=0;i<28;i++)hands[i%4].push(deck[i]);hands.forEach(sortHand);
  let bestDouble=-1,starter=0,opening=null;
  hands.forEach((h,p)=>h.forEach(t=>{if(t[0]===t[1]&&t[0]>bestDouble){bestDouble=t[0];starter=p;opening=t.slice()}}));
  let openingLabel="أعلى دبل ("+bestDouble+"|"+bestDouble+")";
  if(!opening){let bestPips=-1;hands.forEach((h,p)=>h.forEach(t=>{const value=pipTotal(t);if(value>bestPips){bestPips=value;starter=p;opening=t.slice()}}));openingLabel="أعلى حجر ("+opening[0]+"|"+opening[1]+") — ما كان حتى دوبل في التوزيع";}
  openingTile=opening;turn=starter;
- setLog("بدأت جولة جديدة. "+names[starter]+" معه "+openingLabel+" وهو يفتتح اللعب.");setStatus(turn===0?"معك حجر البداية! افتح به الجولة.":"البداية مع "+names[turn]+".");render();if(turn!==0)scheduleBot();
+ setLog("بدأت جولة جديدة. "+names[starter]+" معه "+openingLabel+" وهو يفتتح اللعب.");setStatus(turn===0?"معك حجر البداية ("+opening[0]+"|"+opening[1]+")! العب به.":"البداية مع "+names[turn]+".");render();if(turn!==0)scheduleBot();
 }
 function applyMove(p,index,side){
  if(roundOver||p!==turn||!hands[p][index])return false;const original=hands[p][index].slice();if(!legalSides(original).includes(side))return false;let placed;
@@ -81,35 +95,51 @@ function applyMove(p,index,side){
 }
 function playHuman(index){if(!started||roundOver||turn!==0)return;const t=hands[0][index],sides=legalSides(t);if(!sides.length){setStatus("هذا الحجر ما يركبش على الطرفين.");beep(150,.08);return}if(sides.length>1){pendingMoveIndex=index;$("sideChoice").style.display="flex";setStatus("الحجر يركب من الجهتين — اختار الطرف المناسب.");return}applyMove(0,index,sides[0])}
 function moveValue(m,p){
- const hand=hands[p],t=m.tile,remaining=hand.filter((x,i)=>i!==m.index),pip=pipTotal(t),counts=[0,0,0,0,0,0,0];remaining.forEach(x=>{counts[x[0]]++;counts[x[1]]++});let value=pip*1.35+(t[0]===t[1]?2.2:0);
- const exposed=m.side==="left"?(t[1]===ends[0]?t[0]:t[1]):(t[0]===ends[1]?t[1]:t[0]);value+=counts[exposed]*1.25;if(remaining.length===0)value+=30;
- if(settings.difficulty==="smart"){const partner=(p+2)%4;if(hands[partner].length<=2)value-=pip*.55;const o1=(p+1)%4,o2=(p+3)%4;if(hands[o1].length<=2||hands[o2].length<=2)value+=counts[exposed]*1.7;if(t[0]===t[1])value+=1.3}
- else if(settings.difficulty==="easy")value=pip*.4+Math.random()*8;return value;
+ const hand=hands[p],tile=m.tile,remaining=hand.filter((x,i)=>i!==m.index),pip=pipTotal(tile),counts=[0,0,0,0,0,0,0];
+ remaining.forEach(x=>{counts[x[0]]++;counts[x[1]]++});
+ const exposed=m.side==="left"?(tile[1]===ends[0]?tile[0]:tile[1]):(tile[0]===ends[1]?tile[1]:tile[0]);
+ let value=pip*1.2+(tile[0]===tile[1]?2.8:0)+counts[exposed]*1.5;
+ if(remaining.length===0)value+=40;
+ return value;
+}
+function canPlayOnEnds(hand,left,right){
+ return hand.some(t=>t[0]===left||t[1]===left||t[0]===right||t[1]===right);
+}
+function countEndControl(groups,left,right){
+ return groups.reduce((total,hand)=>total+hand.reduce((sum,t)=>
+  sum+(t[0]===left||t[1]===left?1:0)+(t[0]===right||t[1]===right?1:0),0),0);
 }
 function chooseBotMove(p,moves){
  if(settings.difficulty==="easy")return moves[Math.floor(Math.random()*moves.length)];
+ if(!chain.length)return moves[0];
+ const partner=(p+2)%4,next=(p+1)%4,last=(p+3)%4;
  const scored=moves.map(m=>{
-  let value=moveValue(m,p)+Math.random()*.25;
+  const tile=m.tile,remaining=hands[p].filter((x,i)=>i!==m.index);
+  let value=moveValue(m,p)+Math.random()*.15;
   if(settings.difficulty==="smart"){
-   const tile=m.tile,partner=(p+2)%4,opp=(p+1)%4,opp2=(p+3)%4;
-   const left=m.side==="left"?(tile[0]===ends[0]?tile[1]:tile[0]):ends[0];
+   const left=m.side==="left"?(tile[1]===ends[0]?tile[0]:tile[1]):ends[0];
    const right=m.side==="right"?(tile[0]===ends[1]?tile[1]:tile[0]):ends[1];
-   const remaining=hands[p].filter((x,i)=>i!==m.index);
-   const teamHands=[...remaining,...hands[partner]];
-   const teamControl=[0,1,2,3,4,5,6].map(n=>teamHands.reduce((sum,t)=>sum+(t[0]===n)+(t[1]===n),0));
-   const rivalHands=[...hands[opp],...hands[opp2]];
-   const rivalControl=[0,1,2,3,4,5,6].map(n=>rivalHands.reduce((sum,t)=>sum+(t[0]===n)+(t[1]===n),0));
-   value+=(teamControl[left]+teamControl[right])*1.25;
-   value-=(rivalControl[left]+rivalControl[right])*.85;
-   const nextHasMove=hands[opp].some(t=>t[0]===left||t[1]===left||t[0]===right||t[1]===right);
-   if(!nextHasMove)value+=4.5;
-   if(hands[partner].length<=2)value-=pipTotal(tile)*1.1;
-   if(hands[opp].length<=2||hands[opp2].length<=2)value+=pipTotal(tile)*.45;
-   if(tile[0]===tile[1]&&remaining.some(t=>t[0]===tile[0]||t[1]===tile[0]))value+=2.5;
+   const allyControl=countEndControl([remaining,hands[partner]],left,right);
+   const rivalControl=countEndControl([hands[next],hands[last]],left,right);
+   const nextCan=canPlayOnEnds(hands[next],left,right);
+   const partnerCan=canPlayOnEnds(hands[partner],left,right);
+   const lastCan=canPlayOnEnds(hands[last],left,right);
+   value+=allyControl*1.15-rivalControl*1.3;
+   if(!nextCan)value+=8;
+   if(partnerCan)value+=hands[partner].length<=2?6:3;
+   if(lastCan)value-=2.5;
+   if(nextCan&&hands[next].length<=2)value-=5;
+   if(lastCan&&hands[last].length<=2)value-=3;
+   if(hands[partner].length<=2){
+    value+=partnerCan?3:-2;
+    value-=pipTotal(tile)*.3;
+   }
+   if(tile[0]===tile[1]&&hands[partner].some(t=>t[0]===tile[0]||t[1]===tile[0]))value+=2.5;
   }
-  return {m,v:value};
+  return {move:m,value:Number.isFinite(value)?value:-Infinity};
  });
- return scored.sort((a,b)=>b.v-a.v)[0].m;
+ scored.sort((a,b)=>b.value-a.value);
+ return scored[0].move;
 }
 function scheduleBot(){clearTimeout(botTimer);const id=roundId;botTimer=setTimeout(()=>{if(!started||roundOver||turn===0||id!==roundId)return;botTurn(id)},settings.difficulty==="smart"?650:500)}
 function botTurn(id){if(id!==roundId||roundOver||turn===0)return;const p=turn,moves=getMoves(p);if(moves.length){const m=chooseBotMove(p,moves);applyMove(p,m.index,m.side);return}passes++;setLog(names[p]+" مرّر الدور، ما عندوش حجر يركب.");turn=(p+1)%4;render();if(passes>=4){finishBlocked();return}if(turn===0){setStatus(getMoves(0).length?"دورك!":"ما عندكش حركة — مرّر الدور.");return}scheduleBot()}
