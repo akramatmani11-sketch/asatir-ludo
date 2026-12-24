@@ -126,8 +126,10 @@ button:focus-visible,.die:focus-visible{outline:3px solid #fff;outline-offset:3p
   <h1>أكرم <span>لودو</span></h1>
   <p class="welcome-sub">اللعب أحلى مع العائلة والأصحاب</p>
   <div class="welcome-actions">
-    <button class="start-choice" onclick="enterGame(2)">👥 لعب ثنائي <small>لاعبان · مواجهة مباشرة</small></button>
-    <button class="start-choice" onclick="enterGame(4)">🎉 لعب جماعي <small>4 لاعبين · أجواء حماسية</small></button>
+    <button class="start-choice" onclick="enterGame(4)">🎲 أكرام لودو <small>اللعبة الأصلية · 2 أو 4 لاعبين</small></button>
+    <button class="start-choice" onclick="enterAI()">🤖 العب ضد الذكاء الاصطناعي <small>أنت ضد 3 لاعبين آليين</small></button>
+    <button class="start-choice" onclick="showDomino()">🁢 الدومينو الجزائرية <small>4 لاعبين · اثنان ضد اثنين</small></button>
+    <button class="start-choice" onclick="toggleWelcomeMusic()">🎵 الموسيقى <small id="musicLabel">تشغيل / إيقاف موسيقى الدخول</small></button>
   </div>
   <div class="welcome-foot">🎲 ارْمِ النرد · حرّك القطع · اربح الجولة</div>
 </section>
@@ -178,6 +180,10 @@ function saveScores(){try{localStorage.setItem(SCORES_KEY,JSON.stringify(scores)
 function saveNames(){try{localStorage.setItem(NAMES_KEY,JSON.stringify(customNames))}catch(e){}}
 function pname(q){return(customNames&&customNames[q]&&customNames[q].trim())?customNames[q].trim():W[lang][6+q]}
 let lang='ar',seats,T,turn,dice,winner,messageKey=0,busy=false,game=0;
+let aiMode=false,aiTimer=null,welcomeMusicOn=false,welcomeMusicTimer=null,welcomeMusicCtx=null;
+function toggleWelcomeMusic(){welcomeMusicOn=!welcomeMusicOn;$('musicLabel').textContent=welcomeMusicOn?'الموسيقى تعمل · اضغط لإيقافها':'تشغيل / إيقاف موسيقى الدخول';if(welcomeMusicOn)startWelcomeMusic();else stopWelcomeMusic()}
+function startWelcomeMusic(){try{welcomeMusicCtx=welcomeMusicCtx||new(window.AudioContext||window.webkitAudioContext)();if(welcomeMusicCtx.state==='suspended')welcomeMusicCtx.resume();const notes=[392,494,587,494,440,523,659,587];let idx=0;const play=()=>{if(!welcomeMusicOn||!welcomeMusicCtx)return;const t=welcomeMusicCtx.currentTime,o=welcomeMusicCtx.createOscillator(),v=welcomeMusicCtx.createGain();o.type='sine';o.frequency.value=notes[idx++%notes.length];v.gain.setValueAtTime(.0001,t);v.gain.linearRampToValueAtTime(.035,t+.12);v.gain.exponentialRampToValueAtTime(.0001,t+.62);o.connect(v);v.connect(welcomeMusicCtx.destination);o.start(t);o.stop(t+.65);welcomeMusicTimer=setTimeout(play,720)};play()}catch(e){}}
+function stopWelcomeMusic(){if(welcomeMusicTimer)clearTimeout(welcomeMusicTimer);welcomeMusicTimer=null}
 const PIPS=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]];
 const MUTE_KEY='asatir_ludo_muted_v1';
 let ac,muted=false;
@@ -265,8 +271,11 @@ function rattle(){
   tone(210,120,.055,'triangle',.14,.67,ctx);
 }
 function face(p,n){$('d'+p).innerHTML=[0,1,2,3,4,5,6,7,8].map(k=>'<i class="'+(PIPS[n].includes(k)?'on':'')+'"></i>').join('')}
-function enterGame(n){$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}
-function start(n){seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw()}
+function enterGame(n){aiMode=false;stopWelcomeMusic();$('welcome').style.display='none';$('gameScreen').hidden=false;start(n)}
+function enterAI(){aiMode=true;enterGame(4);scheduleAI()}
+function showDomino(){alert('الدومينو الجزائرية 2 ضد 2 ضمن خطة التطوير القادمة.')}
+function scheduleAI(){if(!aiMode||winner!=null||busy||seats[turn]===0)return;aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;if(dice==null){roll();aiTimer=setTimeout(()=>{if(!aiMode||winner!=null||busy||seats[turn]===0)return;const opts=legal();if(opts.length)move(opts[Math.floor(Math.random()*opts.length)]);else{next();draw();scheduleAI()}},1100)}else{const opts=legal();if(opts.length)move(opts[Math.floor(Math.random()*opts.length)]);else{next();draw();scheduleAI()}}},650)}
+function start(n){if(aiTimer)clearTimeout(aiTimer);seats=n==2?[0,2]:[0,1,2,3].slice(0,n);T=[0,1,2,3].map(()=>[-1,-1,-1,-1]);turn=0;dice=winner=null;messageKey=0;busy=false;game++;anim=null;seats.forEach(q=>face(q,6));draw();if(aiMode)scheduleAI()}
 const cell=(p,t)=>(p*13+t)%52;
 function legal(){if(dice==null||winner!=null)return[];return[0,1,2,3].filter(i=>{const t=T[seats[turn]][i];return t<0?dice==6:t+dice<=56})}
 function next(){dice=null;messageKey=0;turn=(turn+1)%seats.length}
@@ -318,7 +327,7 @@ function land(p,to){
     if(scoredGameId!==game){scoredGameId=game;scores[p]=(scores[p]||0)+1;saveScores()}
   }else if(to===56)goalSfx();
   if(dice===6||cap||to===56)dice=null;else next();
-  draw()
+  draw();if(aiMode)scheduleAI()
 }
 function spot(p,i){
   const t=T[p][i];
