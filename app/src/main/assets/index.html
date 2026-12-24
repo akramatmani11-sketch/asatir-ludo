@@ -502,5 +502,11 @@ function renderDomino(){let el=$('dominoScreen');if(!el){el=document.createEleme
 @media(min-width:700px){#gameScreen{padding:14px;gap:13px}.slot{height:72px;max-width:260px}#board{width:min(100%,calc(100dvh - 205px))}}
 @media(max-height:650px){#gameScreen{gap:5px;padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}.slot{height:52px;min-height:50px;padding:4px 7px}#board{width:min(100%,calc(100dvh - 125px));border-width:3px;border-radius:12px}.die{width:46px;height:46px;border-radius:14px}}
 @media(max-width:360px){.home-brand{grid-template-columns:74px 1fr auto;gap:9px}.brand-mark{width:76px;height:76px}.home-edition{font-size:8px;padding:4px 6px}.slot{padding-inline:6px;gap:5px}.slot-hint{font-size:8px}}
+
+/* Final layout refinements */
+#gameScreen[data-player-count="2"] .bottom-row{justify-content:center}
+.home-utility-grid{gap:8px}
+.home-utility-grid .utility-choice{min-width:0;margin:0;padding:9px 5px;border:1px solid #d6e7f236;border-radius:12px;background:#ffffff0b;color:#dce9f5;font:700 11px Cairo,sans-serif;white-space:nowrap}
+.home-utility-grid .utility-choice:active{background:#ffffff20;transform:scale(.97)}
 </style></body>
 </html>
